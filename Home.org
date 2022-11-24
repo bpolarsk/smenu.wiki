@@ -1,4 +1,4 @@
-* Welcome to the smenu wiki!
+* Welcome to Smenu wiki!
 
 Smenu is just another way to access to Oracle data dictionary.
 
