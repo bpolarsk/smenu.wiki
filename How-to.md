@@ -323,7 +323,6 @@ GROUP_NUMBER NAME                   TOTAL_MB    FREE_MB STATE       TYPE
            3 FRA1                    3096576     925594 CONNECTED   EXTERN
            2 DG_ACFS_GOLDENGATE      1048576     864139 MOUNTED     EXTERN
 </PRE>
-<PRE>
 # How do I see an overview of the SGA & PGA:
 Shortcut sga contains all about memory:
 <PRE>
