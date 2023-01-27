@@ -44,10 +44,8 @@ To see all shortcuts in Smenu, type 'sp':
  Waits, events and stats             : sys  ses  sls  sle  wss  srv  owi  spl  met 
 </PRE>
 
-Smenu requires an access to Oracle client.  The implementation of Smenu at Worldline has been customize for DAS account. 
-
+Smenu requires an access to Oracle client. 
 Smenu works from the Unix command line. It is an exterior tool to the DB but connect. By essence Smenu is non-destructive. 
-
 It launch only SQL, no DML or DDL. Some commands like 'sta' requires the addition of '-x' to implement an gather stats. Without the '-x' Smenu display the command but does not execute it.
 
 So Smenu connect into the DB to execute the command and display the result. You cannot damage the DB.
