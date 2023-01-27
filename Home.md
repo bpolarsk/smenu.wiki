@@ -22,12 +22,12 @@ cd ~/smenu
 ** Use Smenu
 Smenu is a collection of shortcuts. Each one target a specific domain and has its help page. For instance 'tbl' is the shortcut for everything related to Oracle tables.
 
-<table ><tr><td  style="background-color:black">
-<PRE>tbl -h     Will display its help with all the possibilities. <br>
+<table ><tr><td>
+<PRE style="color: red">tbl -h     Will display its help with all the possibilities. <br>
 
 To see all shortcuts in Smenu, type 'sp': <br>
 
-/home/oracle/smenu/data> sp 
+/home/oracle/smenu/data> sp <br>
 
             |-------------------------------------------------------- | 
             |    SMENU SHORTCUTS SUMMARY (vsl <shct> for more info)   | 
