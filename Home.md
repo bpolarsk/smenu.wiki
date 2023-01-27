@@ -15,7 +15,7 @@ This will create a directory smenu
 Activate smenu, after Smenu installation or connection, you need to source the environment file:
 
 <TABLE><TR><TD>
-cd ~/smenu
+cd ~/smenu<br>
 . ./ad
 </TD></TR>
 </TABLE>
