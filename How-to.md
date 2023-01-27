@@ -197,8 +197,9 @@ SYS                  OPATCH_SCRIPT_DIR              /oraapp01/app/oracle/product
 SYS                  OPATCH_LOG_DIR                 /oraapp01/app/oracle/product/RDBMS/19/rdbms/log
 SYS                  JAVA$JOX$CUJS$DIRECTORY$       /oraapp01/app/oracle/product/RDBMS/19/javavm/admin/
 
-How to view the backups of database:
+# How to view the backups of database:
 PRIMARY : if the backup is taken On primary, just use 'lsbk' which is a command over v$backup family :
+<PRE>
 [: DEVDB1]/home/oracle/smenu/data> lsbk -jbb
 MACHINE devbo0032db.sys -  ORACLE_SID:  DEVDB1
 
@@ -216,10 +217,13 @@ arc     43788    43788 ARCHIVELOG          3258       3261 11-JUL-22 02:00      
 arc     43785    43785 ARCHIVELOG          2143       2145 10-JUL-22 22:00          10-JUL-22 22:05                   5 COMPLETED
 .
 .
-Dataguard : On Rac, the backup is taken on Dataguard.
-Thus the info is on Cloud Control: First get the name of the associated DG , you must target the primary rac and use shortcut 'parg' to display all dataguard related parameters.
+</PRE>
 
-log_archive_config contains the name of the associated DG :  "log_archive_config  :  dg_config=(DB1PRD6BR,DB1PRD6DA)"
+# How to display all dataguard related parameters
+
+ 'parg' to display all dataguard related parameters.
+
+<PRE>
 
 [:DB1PRD2]> parg
 
@@ -240,39 +244,11 @@ log_archive_config           dg_config=(DB1PRD6BR,DB1PRD6DA)                    
 log_archive_dest_1           LOCATION=USE_DB_RECOVERY_FILE_DEST                                          IMMEDIATE
 .
 .
-Now we will get the backup info from Cloud Control, so we switch to it:
-
-[:DB1PRD2]/home/oracle/smenu/data> oa
-
-.
- 9) BRMPRD1     20) CBFDVL1    31) DB1PRD3    42) DSDVL1     53) EBINT1     64) FRMMIG1    75) GPDRB1     86) IWBCAT1    97) OEMINT1   108) PFUAT1    119) DB2RF3    130) WDUAT1    141) WMICAT1   152) WVIMIG1
-10) BSBUAT1     21) CBFFCT1    32) DB1PRD4    43) DSINT1     54) EBPRD1     65) FRMPRD1    76) GPDVL1     87) IWBPRD1    98) OEMPRD1   109) PMMCAT1   120) DB2RF3B   131) WEINT1    142) WMIINT1   153) WVIPRD1
-11) BWAFCT1     22) CBFINT1    33) DB1PRF1    44) DBPROD     55) EBUAT1     66) FRPRD1     77) GPFCT1     88) IWBPRF1    99) OEMPRD2   110) PMMINT1   121) WAUAT1    132) WEPRD1    143) WMIPRD1   154) WVPRD1
- Select SID ==> 98
-
-Now you target the cloud control production, usr the short 'gc' :
-:OEMPRD1]/home/oracle/smenu/data> gc -bk DB1PRD6DA
-Username          -  EUS_USER_MAINBackup : size in mega
-
-                                         size                         Dur.
-DB_NAME              LVL      Read(m)  write(m)  FSTART      FEND     (min) DATABASE_ROLE    RMAN_STATUS
-
--------------------- ----- ---------- ---------- ----------- -------- ----- ---------------- --------------------
-DB1PRD2              1        1709741      23623 07-10/19:00 10/20:20    80 PHYSICAL STANDBY COMPLETED
-DB1PRD2              0        1702481    1624250 07-09/20:00 09/21:48   108 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1691456      25611 07-08/19:00 08/20:15    75 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1681896      22831 07-07/19:00 07/20:14    75 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1673766      22314 07-06/19:00 06/20:49   109 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1666254      33797 07-05/19:00 05/20:02    62 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1655503      19236 07-04/19:00 04/20:03    63 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1649153      22142 07-03/19:00 04/10:37   937 PHYSICAL STANDBY COMPLETED
-DB1PRD2              0        1641173    1565814 07-02/20:00 02/21:22    83 PHYSICAL STANDBY COMPLETED
-DB1PRD2              1        1631043      19614 07-01/19:00 01/20:00    60 PHYSICAL STANDBY COMPLETED
-.
-.
-How to view object count in the DB:
+</PRE>
+ 
+#How to view object count in the DB:
 Use short cut 'cpt':
-
+<PRE>
 [:OEMPRD1]/home/oracle/smenu/data> cpt
 MACHINE      - ORACLE_SID : OEMPRD1                                                                 Page:   1
 Date                    -  Monday    11th July      2022  14:57:25
@@ -307,11 +283,12 @@ XDB                                 52    365     5     8     6      3    45    
 XXAUDIT_MAIN                        10     19     2           2      1     2                     10
 
 24 rows selected.
+</PRE>
 Use  'cpt -a' to  include users with no physical objects
 
-How to view transaction & undo time:
+# How to view transaction & undo time:
 Use shortcut 'tx' : 
-
+<PRE>
 [:DBPROD]/home/oracle/smenu> tx    
 
 Date              -  Monday    11th July      2022  15:01:40
@@ -323,12 +300,13 @@ SEGMENT_NAME           Start time       time (s)    SID Status   XID            
 _SYSSMU38_1615004796$  07-11 15:01:40          0     89 ACTIVE   26007900D20B4900 38.121.4787154     ACTIVE          234          0       5484          0          53         64 bpbod0003ap
 _SYSSMU95_3059803660$  07-11 13:41:47      10896   1444 ACTIVE   5F006A00AA610300 95.106.221610      ACTIVE     95390988     516843   13875436          0    16916208    2428992 bpibo0003ap
 _SYSSMU83_1375058846$  07-11 14:59:53       2113    332 ACTIVE   53006D00C4A00400 83.109.303300      ACTIVE         3753      22480     234900        878         502        128 spibo0003ap
+</PRE>
 If you have performed a CTRL-C in a big DML, you monitor the projected time by sampling 10s 'undo size(k)'. Use this :
 
 tx;sleep 10;tx 
 Now you get 2 values for 'undo size(k)', enough to calculate the undo time
 
-How do I see ASM free space for my DB
+<PRE>How do I see ASM free space for my DB
 Use asm shortcut for everything related to asm:
 
 [:DB2RD11]> asm -f
@@ -347,9 +325,11 @@ GROUP_NUMBER NAME                   TOTAL_MB    FREE_MB STATE       TYPE
            1 GRID                      15360      14629 MOUNTED     NORMAL
            3 FRA1                    3096576     925594 CONNECTED   EXTERN
            2 DG_ACFS_GOLDENGATE      1048576     864139 MOUNTED     EXTERN
+</PRE>
+<PRE>
 How do I see an overview of the SGA & PGA:
 Shortcut sga contains all about memory:
-
+<PRE>
 [:DB2RD11]> sga -s
 
 MACHINE      - ORACLE_SID : DB2RD11              
@@ -366,6 +346,8 @@ java pool                 256      256   100          256        256        256
 large pool                256      205    80          256        256        256
 log_buffer                 59        0     0
 fixed_sga                   5        0     0
+</PRE>
+<PRE>
 Current PGA, max ever PGA :
 
 [:DB2RD11]/> sga -p
@@ -407,9 +389,11 @@ PGA Currently  Defined (mb) PGA Currently Allocated (mb) Perc   PGA Max ever all
 
 --------------------------- ---------------------------- ------ --------------------------- ------
                     10240.0                       2518.3 24.6%                       3932.0 38.4%
-How do I see the daily redo activity
-Use rdl -la 10 to see the last 10 days:
+</PRE>
 
+# How do I see the daily redo activity
+Use rdl -la 10 to see the last 10 days:
+<PRE>
 :WEPRD2DA1]> rdl -la 10
 
 MACHINE      - ORACLE_SID : WEPRD2DA1                                   Page:   1Date              -  Monday    11th July      2022  16:21:10
@@ -429,9 +413,11 @@ DAY            00   01   02   03   04   05   06   07   08   09   10   11   12   
 2022/07/03      6    3    1    4    4   11    8    1    4    5    7    9    7    5    4    4    6    4    4    2    2   11    1    0      113
 2022/07/02      6    2    2    4    4    3    1    4    7   11   13   19   17   13   12   15   13   12   10    9    3    9    2    4      195
 2022/07/01      7    2    1    4    2    1    2    5    6    6    8   12   18   12    8   12   14   13   12   11   14    9   11    9      199
-How to display datafile properties and inner segments distribution:
+</PRE>
+<PRE>
+# How to display datafile properties and inner segments distribution:
 use 'lstd' to display datafile properties: this is an interesting command that display the file id used in many others. also you get the current status between size & max size.
-
+<PRE>
 [:DSDVL1BR2]> lstd
 
 MACHINE  - ORACLE_SID : DSDVL1BR2                           Page:   1
@@ -468,16 +454,20 @@ Datafile/redo/control                                                    (meg)  
 +DG_DS1/dsdvl1br/webfocus_01.dbf                                             500.1 Dbf  id:60   y  100000.1   500 WEBFOCUS
 +DG_DS1/dsdvl1br/wlpfo_01.dbf                                                500.0 Dbf  id:46   y   20000.0   500 WLPFO
 +DG_DS1/dsdvl1br/temp01.dbf                                                32000.0 Tmp  id:1    y   32000.0    10 TEMP
-
+</PRE>
 Lstd has plenty goodies such this option to display shrinkable  datafile for a tablespace :
-
+<PRE>
 lstd -s -t ODS_SCUSER_DATA'
-
+</PRE>
+Found one datafile shrinkable and generates the statements
+<PRE>
 alter database datafile '+DG_DS1/dsdvl1br/ods_scUSER_data_01.dbf' resize 9621m;
+</PRE>
+
 If you need to recover space from datafiles, you can view the inner distribution of segments within the datafile. Let's explore this  ods_scUSER_data_01.dbf,
 
 the data id of the datafile was given by lstd  and the value"id:30"" tells us that 30 is the datafile id: The command is 'lstd -gap <datafile id>:
-
+<PRE>
 [:DSDVL1BR2]> lstd -gap 30
 
                                                                              Ext                                                dist from
@@ -504,6 +494,8 @@ SCUSER_MAIN.CUSER_ACC_TXN_CNCY_PK                                            181
 SCUSER_MAIN.CUSER_ACC_TXN_CNCY_PK                                            180     299109     299365          8          8       9355 INDEX
 SCUSER_MAIN.CUSER_ACC_TXN_CNCY_PK                                            179     298853     299109          8          8       9347 INDEX
 SCUSER_MAIN.CUSER_ACC_TXN_CNCY_PK                                            178     298597     298853          8          8       9339 INDEX
+
+</PRE>
 The column "dist. from bottom (m)" marks the position of the segment bottom relative to datafile bottom.
 
 The gap(m) columns gives the space lost between two segments. We see here this datafile is very bad : for each segment of 8m, there is a segment of 8m empty
@@ -511,9 +503,9 @@ The gap(m) columns gives the space lost between two segments. We see here this d
 "lstd -sgap  30" will generate the statement to move objects. It will detect the type  : "alter table move" for tables, "rebuild online" for indexes., alter "table modify column" for lobs
 
 alter index SCUSER_MAIN.CUSER_ACC_TXN_CNCY_PK rebuild online ;
-How to display tablespaces
+# How to display tablespaces
 Your can display the tablespace size with 'frg' : 
-
+<PRE>
 [:BSBUAT1]> frg
 
 Machine bqslv0006 -  ORACLE_SID : BSBUAT1
@@ -531,14 +523,14 @@ UNDOTBS2                        14        246.0         295.0         278.5    6
 USERS                            1          3.6           5.0           3.6   28         0
                           --------              ------------- -------------
 sum                          3,054                    6,571.0       1,857.3
-
+</PRE>
 Beside the usual stats, you get the "%used" is what has been allocated on existing datafile and "% used auto ext" which marks the available space if the datafile extends 100%, providing you have disk space.
 
 Watch out over allocation ! "%used auto ext" show how much your datafiles can expand, but if there is not enough disk space, you will crash.
 
-How to find what is filling the tablespace
+# How to find what is filling the tablespace
 Sometime, a tablespace become full  (or is full) and you want to know who is taking all the place. user 'frg -os -t <tbs>
-
+<PRE>
 [:BSBUAT1]> frg -os -t SYSAUX
 
 MACHINE      - ORACLE_SID : BSBUAT1          Page:   1
@@ -580,11 +572,11 @@ SYS            I_WRI$_OPTSTAT_HH_OBJ_ICOL_ST                           INDEX    
 sum                                                                                          2852.8
 
 50 rows selected.
-
+</PRE>
 So here is the content of the sysaux. we see that the biggest segment is taken by a lob of table id 8311, column position 38 (see: dba_tab_columns.column_id)
 
 Now we want to know who is this object id 8311, thus we use 'obj -n':
-
+<PRE>
 [:BSBUAT1]/> obj -n 8311
 
 MACHINE      - ORACLE_SID : BSBUAT1 Page:   1
@@ -596,14 +588,14 @@ Username          -  DBA_USER    List extents occupancy for an object
 OWNER                OBJECT_NAME          OBJECT_TYPE      STATUS   LAST_DDL_TIME          SUBOBJECT_NAME                 object_id
 -------------------- -------------------- ---------------- -------- ---------------------- ------------------------------ ----------
 SYS                  WRH$_SQL_PLAN        TABLE            VALID    11-04-2016 08:49:28                                         83
-
+</PRE>
 For the DBA, the command 'frg -os -t <tbs>' is very usefull when a tablespace is full. You take out the list of segments and send them to business owner, requests shrink actions.
 
 In practice, the delete rows and then dba shrink the table presumably with a 'alter table move' on itself.
 
 How to list running session in RAC
 You can use 'sl' to list session.  'sl -a' wich gives the current running session on the target instance and 'sl -a -rac' will give it for the rac
-
+<PRE>
 [:USERPRD1DA1]/home/oracle> sl -rac -a
 MACHINE  - ORACLE_SID : USERPRD1DA1 
 Date              -  Saturday  30th July      2022  14:04:49
@@ -617,7 +609,7 @@ Username          -  DBA_USER List active sessions  : Use 'obj -n <nn>' to see n
     1   1364 DBA_USER   0v1va5fandk55        0       0    -1       0 WAITED SHORT TIME   PX Deq: Execution Msg        -1     oracle@sptps0001db.sys.meshcore.net 
     2    298 DBA_USER   0v1va5fandk55        0       0    -1       0 WAITED SHORT TIME   PX Deq: Execution Msg        -1     oracle@sptps0002db.sys.meshcore.net 
     2   1249 SYS                             4678180             0       0 WAITING             OFS idle                     -1     oracle@sptps0002db.sys.meshcore.net sptps0002db.
-
+</PRE>
 We can see here 3 session currently performing sql on first node, and 2 sessions running sql on node 2
 
 How to view which session is currently refreshing a Materialize view
