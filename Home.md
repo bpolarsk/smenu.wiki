@@ -23,7 +23,7 @@ cd ~/smenu
 Smenu is a collection of shortcuts. Each one target a specific domain and has its help page. For instance 'tbl' is the shortcut for everything related to Oracle tables.
 
 
-<code> tbl -h     Will display its help with all the possibilities.
+<PRD> tbl -h     Will display its help with all the possibilities.
 
 To see all shortcuts in Smenu, type 'sp':
 
@@ -44,7 +44,7 @@ To see all shortcuts in Smenu, type 'sp':
  Latch and enqueue                   : lck  lat  
  Redo, Dataguard, Streams, Mview     : rdl  apl  dg  parg  pars  app  cap  rul  aq  prop  mw  rep  
  Waits, events and stats             : sys  ses  sls  sle  wss  srv  owi  spl  met 
-</code>
+</PRE>
 
 Smenu requires an access to Oracle client.  The implementation of Smenu at Worldline has been customize for DAS account. 
 
