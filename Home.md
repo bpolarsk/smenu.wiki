@@ -22,7 +22,6 @@ Activate smenu, after Smenu installation or connection, you need to source the e
 ### Use Smenu
 Smenu is a collection of shortcuts. Each one target a specific domain and has its help page. For instance 'tbl' is the shortcut for everything related to Oracle tables.
 
-<table cellspacing="0" ><tr><td>
 <PRE>tbl -h     Will display its help with all the possibilities.
 
 To see all shortcuts in Smenu, type 'sp': 
@@ -45,7 +44,7 @@ To see all shortcuts in Smenu, type 'sp':
  Redo, Dataguard, Streams, Mview     : rdl  apl  dg  parg  pars  app  cap  rul  aq  prop  mw  rep  
  Waits, events and stats             : sys  ses  sls  sle  wss  srv  owi  spl  met 
 </PRE>
-</td></tr></table>
+
 Smenu requires an access to Oracle client.  The implementation of Smenu at Worldline has been customize for DAS account. 
 
 Smenu works from the Unix command line. It is an exterior tool to the DB but connect. By essence Smenu is non-destructive. 
