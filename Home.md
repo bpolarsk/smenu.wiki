@@ -10,14 +10,14 @@ Smenu can be install using :
 This will create a directory smenu
 
 
-** How it works:
+## How it works:
 
 Activate smenu, after Smenu installation or connection, you need to source the environment file:
 
-
+<PRE>
 cd ~/smenu
 . ./ad
-
+</PRE>
 
 ** Use Smenu
 Smenu is a collection of shortcuts. Each one target a specific domain and has its help page. For instance 'tbl' is the shortcut for everything related to Oracle tables.
