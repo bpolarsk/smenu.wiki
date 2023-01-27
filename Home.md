@@ -14,8 +14,8 @@ This will create a directory smenu
 
 Activate smenu, after Smenu installation or connection, you need to source the environment file:
 
-   `cd ~/smenu
-   . ./ad`
+   <PRE>cd ~/smenu
+   . ./ad</PRE>
 
 
 ### Use Smenu
