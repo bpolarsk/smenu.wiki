@@ -1,4 +1,4 @@
-* Welcome to Smenu wiki!
+# Welcome to Smenu wiki!
 
 Smenu is just another way to access to Oracle data dictionary.
 
@@ -22,16 +22,16 @@ cd ~/smenu
 ** Use Smenu
 Smenu is a collection of shortcuts. Each one target a specific domain and has its help page. For instance 'tbl' is the shortcut for everything related to Oracle tables.
 
+<table ><tr><td  style="background-color:black">
+<PRE>tbl -h     Will display its help with all the possibilities. <br>
 
-<PRD> tbl -h     Will display its help with all the possibilities.
+To see all shortcuts in Smenu, type 'sp': <br>
 
-To see all shortcuts in Smenu, type 'sp':
+/home/oracle/smenu/data> sp 
 
-/home/oracle/smenu/data> sp
+            |-------------------------------------------------------- | 
+            |    SMENU SHORTCUTS SUMMARY (vsl <shct> for more info)   | 
             |-------------------------------------------------------- |
-            |    SMENU SHORTCUTS SUMMARY (vsl <shct> for more info)   |
-            |-------------------------------------------------------- |
-
  Administrative and miscellanous     : wpe  sel  vdef  vpas  ti  sp  wp  vsh  sm  aud  lsbk  dbrep  adm  admu  
  Database, jobs                      : up  rac  sts  vsp  dblk  jb  shed  
  SGA                                 : soc  buf  lc  par  pard  sga  lom  
@@ -45,7 +45,7 @@ To see all shortcuts in Smenu, type 'sp':
  Redo, Dataguard, Streams, Mview     : rdl  apl  dg  parg  pars  app  cap  rul  aq  prop  mw  rep  
  Waits, events and stats             : sys  ses  sls  sle  wss  srv  owi  spl  met 
 </PRE>
-
+</td></tr></table>
 Smenu requires an access to Oracle client.  The implementation of Smenu at Worldline has been customize for DAS account. 
 
 Smenu works from the Unix command line. It is an exterior tool to the DB but connect. By essence Smenu is non-destructive. 
