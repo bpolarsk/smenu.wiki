@@ -1,4 +1,4 @@
-#wich shortcuts are available 👍 
+# which shortcuts are available 👍 
 <PRE>
 [:DBPROD]/> sp
 
