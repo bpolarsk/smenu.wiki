@@ -118,9 +118,9 @@ FOREIGN_TXP               5      1                 3       3                    
 </PRE>
 Part to create is the number of partitions to create in advance while the interval is the number of day for each partition.
 
-#How to change AWR retention period
+# How to change AWR retention period
 We want to change the AWR retention and duration. 'aw 'shortcut will give the current retention and perform the change   :
-
+<PRE>
 [:USERPRD1]> aw -lret
 
 MACHINE  - ORACLE_SID : USERPRD1                                                           
@@ -133,17 +133,17 @@ Snapshot Interval  Retention   Retention
     (minutes)     (in minutes) (in days)
 ----------------- ------------ ----------
                60        11520          8
-
+</PRE>
 Change this to 30 days and  10 minutes per snapshot:
 
 30*24*60 = 43200  <← number of minutes for 30 days
-
+<PRE>
 [:USERPRD1> aw -set 43200 10 -x
 
 --> exec DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS(43200,10) ;
-
+</PRE>
 and now :
-
+<PRE>
 [:USERPRD1]/home/oracle> aw -lret
 
 MACHINE  - ORACLE_SID : PBPRD1                                                          
@@ -156,19 +156,15 @@ Snapshot Interval  Retention   Retention
     (minutes)     (in minutes) (in days)
 ----------------- ------------ ----------
                10        43200         30
-
-How to list Oracle directories for impdp & expdp
+</PRE>
+#How to list Oracle directories for impdp & expdp
 Use Obj -dir' to list the oracle directory used by impdp & expdb:
-
+<PRE>
 [ hostdev01: DEVPOC1E11]> obj -dir
 
-
-
 MACHINE  hostdev01  - ORACLE_SID :  DEVPOC1E11 Page:   1
-
 Date              -  Thursday  20th October   2022  09:41:57
 Username          -  BPOLARSKI     List extents occupancy for an object
-
 
 OWNER                DIRECTORY_NAME                 DIRECTORY_PATH
 -------------------- ------------------------------ ----------------------------------------------------------------------
@@ -196,7 +192,7 @@ SYS                  DBMS_OPTIM_ADMINDIR            /oraapp01/app/oracle/product
 SYS                  OPATCH_SCRIPT_DIR              /oraapp01/app/oracle/product/RDBMS/19/QOpatch
 SYS                  OPATCH_LOG_DIR                 /oraapp01/app/oracle/product/RDBMS/19/rdbms/log
 SYS                  JAVA$JOX$CUJS$DIRECTORY$       /oraapp01/app/oracle/product/RDBMS/19/javavm/admin/
-
+</PRE>
 # How to view the backups of database:
 PRIMARY : if the backup is taken On primary, just use 'lsbk' which is a command over v$backup family :
 <PRE>
@@ -246,7 +242,7 @@ log_archive_dest_1           LOCATION=USE_DB_RECOVERY_FILE_DEST                 
 .
 </PRE>
  
-#How to view object count in the DB:
+# How to view object count in the DB:
 Use short cut 'cpt':
 <PRE>
 [:OEMPRD1]/home/oracle/smenu/data> cpt
@@ -302,13 +298,14 @@ _SYSSMU95_3059803660$  07-11 13:41:47      10896   1444 ACTIVE   5F006A00AA61030
 _SYSSMU83_1375058846$  07-11 14:59:53       2113    332 ACTIVE   53006D00C4A00400 83.109.303300      ACTIVE         3753      22480     234900        878         502        128 spibo0003ap
 </PRE>
 If you have performed a CTRL-C in a big DML, you monitor the projected time by sampling 10s 'undo size(k)'. Use this :
-
+<PRE>
 tx;sleep 10;tx 
+</PRE>
 Now you get 2 values for 'undo size(k)', enough to calculate the undo time
 
-<PRE>How do I see ASM free space for my DB
+# How do I see ASM free space for my DB
 Use asm shortcut for everything related to asm:
-
+<PRE>
 [:DB2RD11]> asm -f
 
 Machine           -   - ORACLE_SID : DB2RD11
@@ -327,7 +324,7 @@ GROUP_NUMBER NAME                   TOTAL_MB    FREE_MB STATE       TYPE
            2 DG_ACFS_GOLDENGATE      1048576     864139 MOUNTED     EXTERN
 </PRE>
 <PRE>
-How do I see an overview of the SGA & PGA:
+# How do I see an overview of the SGA & PGA:
 Shortcut sga contains all about memory:
 <PRE>
 [:DB2RD11]> sga -s
@@ -347,9 +344,9 @@ large pool                256      205    80          256        256        256
 log_buffer                 59        0     0
 fixed_sga                   5        0     0
 </PRE>
-<PRE>
-Current PGA, max ever PGA :
 
+Current PGA, max ever PGA :
+<PRE>
 [:DB2RD11]/> sga -p
 
 MACHINE      - ORACLE_SID : DB2RD11 Page:   1
@@ -414,7 +411,7 @@ DAY            00   01   02   03   04   05   06   07   08   09   10   11   12   
 2022/07/02      6    2    2    4    4    3    1    4    7   11   13   19   17   13   12   15   13   12   10    9    3    9    2    4      195
 2022/07/01      7    2    1    4    2    1    2    5    6    6    8   12   18   12    8   12   14   13   12   11   14    9   11    9      199
 </PRE>
-<PRE>
+
 # How to display datafile properties and inner segments distribution:
 use 'lstd' to display datafile properties: this is an interesting command that display the file id used in many others. also you get the current status between size & max size.
 <PRE>
@@ -501,8 +498,9 @@ The column "dist. from bottom (m)" marks the position of the segment bottom rela
 The gap(m) columns gives the space lost between two segments. We see here this datafile is very bad : for each segment of 8m, there is a segment of 8m empty
 
 "lstd -sgap  30" will generate the statement to move objects. It will detect the type  : "alter table move" for tables, "rebuild online" for indexes., alter "table modify column" for lobs
-
+<PRE>
 alter index SCUSER_MAIN.CUSER_ACC_TXN_CNCY_PK rebuild online ;
+</PRE>
 # How to display tablespaces
 Your can display the tablespace size with 'frg' : 
 <PRE>
@@ -593,7 +591,7 @@ For the DBA, the command 'frg -os -t <tbs>' is very usefull when a tablespace is
 
 In practice, the delete rows and then dba shrink the table presumably with a 'alter table move' on itself.
 
-How to list running session in RAC
+# How to list running session in RAC
 You can use 'sl' to list session.  'sl -a' wich gives the current running session on the target instance and 'sl -a -rac' will give it for the rac
 <PRE>
 [:USERPRD1DA1]/home/oracle> sl -rac -a
@@ -612,10 +610,10 @@ Username          -  DBA_USER List active sessions  : Use 'obj -n <nn>' to see n
 </PRE>
 We can see here 3 session currently performing sql on first node, and 2 sessions running sql on node 2
 
-How to view which session is currently refreshing a Materialize view
+# How to view which session is currently refreshing a Materialize view
 Use 'mw -run' and you get who is currently running a refresh in the DB:
 
-
+<PRE>
 
 [:DBPRODBE1]/home/w125373> mw -run
 
@@ -627,10 +625,10 @@ Username          -  DBA_USERList session running a refresh (help : mw -h)
 Owner           MVIEW           USERNAME               SID
 --------------- --------------- --------------- ----------
 DB1GODS_M       MV_ITP_TRN      DB1GODS_M              320
-
-How to list materialized view log info
+</PRE>
+# How to list materialized view log info
 In this view we display the master table, associate Mlog and status of last refresh plus row purged after refresh was consumed. We can see than one refresh ended in error 604 which mean ... it is not 0 aka success. Good luck to find what 604 means. 
-
+<PRE>
 [:DB1PRD5BR1]/home/w125373> mw -mlog
 
 MACHINE  - ORACLE_SID : DB1PRD5BR1 Page:   1
@@ -653,10 +651,10 @@ DB1_CAS_PRD_M.AC_OPR                          MLOG$_AC_OPR                   YES
 DB1_CMS_PRD_M.CMS_ART_WRK                     MLOG$_CMS_ART_WRK              YES YES NO  YES YES YES NO  NO  2022-08-16 18:18:42      0         0 NO  NO
 DB1_CMS_PRD_M.CMS_BLKG_RSN                    MLOG$_CMS_BLKG_RSN             YES YES NO  YES YES YES NO  NO  2022-08-16 18:18:42      0         0 NO  NO
 DB1_CMS_PRD_M.CMS_CHIP_CNFG                   MLOG$_CMS_CHIP_CNFG            YES YES NO  YES YES YES NO  NO  2022-08-16 18:18:42      0         0 NO  NO
-
-How to list older and younger rows in Mlog
+</PRE>
+# How to list older and younger rows in Mlog
 Use "mw -lr' to display the info. You get also the snap_idn which represent the latest serie of row consumed. 
-
+<PRE>
 [:DB1PRD5BR1]/home/w125373> mw -lr
 
 MACHINE  - ORACLE_SID : DB1PRD5BR1 Page:   1
@@ -684,37 +682,34 @@ DB1_CUS_PRD_M.CUS_CUS                    MLOG$_CUS_CUS                  16-08-22
 DB1_CUS_PRD_M.ISS_CUS_PRSN_CUS           MLOG$_ISS_CUS_PRSN_CUS         16-08-22 19:41:00        3648 16-AUG-22 16-08-22 19:41:00
 DB1_CUS_PRD_M.CUS_PRSN_CUS               MLOG$_CUS_PRSN_CUS             16-08-22 19:38:44        3647 16-AUG-22 16-08-22 19:38:44
 DB1_CUS_PRD_M.CUS_ADR                    MLOG$_CUS_ADR                  16-08-22 19:22:54        3650 16-AUG-22 16-08-22 19:22:54
-
-How to set a session in trace
+</PRE>
+# How to set a session in trace
 Use 'sstv <sess id>' to set the session in trace and 'sstv <sess id>n' to disable the trace. The default setting is 10046 level 12, the session SQL dump execution plan & IO with binds variables.
 
 The procedure return the name & path of the tracefile generated on the host DB server.
-
+<PRE>
 [:USERCAT1DA1]> sstv 310 
 doing : execute sys.dbms_system.set_ev(310,37812,10046,12,'')
 
 PL/SQL procedure successfully completed.
-
-
+</PRE>
 
 tracefile:
-
-
-
+<PRE>
 /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
+</PRE>
 
 
+On server  dvb0001db  we get :
 
-On server  sqtps0001db  we get :
-
-[oracle@sqtps0001db ~]$ cat /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
+[oracle@dvb0001db ~]$ cat /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
 Trace file /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Version 19.14.0.0.0
 Build label:    RDBMS_19.14.0.0.0DBRU_LINUX.X64_211224.3
 ORACLE_HOME:    /oraapp01/app/oracle/product/RDBMS/19
 System name:    Linux
-Node name:      sqtps0001db.sys.meshcore.net
+Node name:      dvb0001db.sys.meshcore.net
 Release:        4.18.0-372.9.1.el8.x86_64
 Version:        #1 SMP Fri Apr 15 22:12:19 EDT 2022
 Machine:        x86_64
@@ -728,7 +723,7 @@ Unix process pid: 2253437, image: oracle@sqtps0001db.sys.meshcore.net (TNS V1-V3
 *** SESSION ID:(310.37812) 2022-08-26T11:25:12.432764+02:00
 *** CLIENT ID:() 2022-08-26T11:25:12.432773+02:00
 *** SERVICE NAME:(SYS$USERS) 2022-08-26T11:25:12.432779+02:00
-*** MODULE NAME:(sqlplus@sqtps0001db.sys.meshcore.net (TNS V1-V3)) 2022-08-26T11:25:12.432788+02:00
+*** MODULE NAME:(sqlplus@dvb0001db.sys.meshcore.net (TNS V1-V3)) 2022-08-26T11:25:12.432788+02:00
 *** ACTION NAME:() 2022-08-26T11:25:12.432796+02:00
 *** CLIENT DRIVER:(SQL*PLUS) 2022-08-26T11:25:12.432802+02:00
  
@@ -739,16 +734,16 @@ CLOSE #140660159633168:c=6,e=6,dep=0,type=0,tim=3184870956907
 .
 
 .
-[oracle@sqtps0001db ~]$ 
-
+[oracle@dvb0001db ~]$ 
+</PRE>
 To stop the trace:
-
+<PRE>
 [:USERCAT1DA1]/home/w125373> sstv 310n 
 
 doing : execute sys.dbms_system.set_ev(310,37812,0,12,'')
 
 PL/SQL procedure successfully completed.
-
+</PRE>
 Note : This will work only if the user has the grant execute on dbms_system (given by SYS) to DBA;
 
 SQL> grant execute on sys.dbms_system to dba ;
@@ -757,10 +752,10 @@ Grant succeeded.
 
 This grant was removed by default in 19c from DBA role. You have to add it.
 
-How to investigate too many open cursors :
+# How to investigate too many open cursors :
 Soc shortcuts is your friends
 
-
+<PRE>
 [:CBEPRD2BR1]/home/w125373> soc
  
     Report on miscelleanous elements in SGA
@@ -786,16 +781,15 @@ Soc shortcuts is your friends
               -rn       : top <nn> cursors
               -ln <nn>  : text length of sql_text is nn. Default is 64
               -u  <usr> : restricts selection to <USR>
+</PRE>
 In order to investigate the cause, start to request a count per sessions :
-
+<PRE>
 [:CBEPRD2BR1]/home/w125373> soc -cpt
 
 MACHINE      - ORACLE_SID : CBEPRD2BR1 rigthPage:   1
 
 Date              -  Friday    23rd December  2022  11:50:47
 Username          -  DBA_USERCount open cursor by sessions (help : soc -h)
-
-
                                                                                                                          Open
    SID USERNAME                       PROGRAM                                          MACHINE                         Cursors
 ------ ------------------------------ ------------------------------------------------ ------------------------------ ----------
@@ -811,19 +805,15 @@ Username          -  DBA_USERCount open cursor by sessions (help : soc -h)
    407 ACS_JAC_APS                    JDBC Thin Client                                 bpecc0001ap.unix.banksys.be           106
    780 ACS_CASPER_GW_APS              JDBC Thin Client                                 bpecc0001ap.unix.banksys.be           106
   1377 ACS_CAC_APS                    JDBC Thin Client                                 bpecc0001ap.unix.banksys.be           100
-
+</PRE>
 Next we look into session 1271 :
 
- 
+ <PRE>
 [:CBEPRD2BR1]/home/w125373> soc -s 1271
 
-
-
 MACHINE      - ORACLE_SID : CBEPRD2BR1 rigthPage:   1
-
 Date              -  Friday    23rd December  2022  11:51:14
 Username          -  DBA_USERsession open cursor (help : soc -h)
-
 
                                                                                       Number of
    SID SQL_ID        Sql Text                                                          cursors   CURSOR_TYPE               LAST_ACTIVE
@@ -842,10 +832,10 @@ Username          -  DBA_USERsession open cursor (help : soc -h)
   1271 5qdptu5gnkayq  SELECT m.tablespace_name, ROUND(m.used_percent, 2), ROUND((            300 OPEN                      2022-11-12 17:35:35
   1271 5qdptu5gnkayq  SELECT m.tablespace_name, ROUND(m.used_percent, 2), ROUND((            300 OPEN                      2022-11-12 17:05:35
   1271 89w8y2pgn25yd select ts# from ts$ where ts$.online$ != 3 and bitand(flags,            300 SESSION CURSOR CACHED     2022-11-12 17:05:35
-
-How to unload data from table in CVS.
+</PRE>
+# How to unload data from table in CVS.
 Use the tbl -unload with -csv. The default separator is '|'. The script generates this
-
+<PRE>
 [:DB1INT1BR1]> tbl -t ITP_QOC_ELEMENT -u COP_ITP_INT_M -unload -cvs 
 
 
@@ -882,9 +872,9 @@ function frlob( loc blob) return varchar2 is
  end loop;
 end;
 /
-
+</PRE>
 Add a -x and you get the data :
-
+<PRE>
 "1","VIS","SALES","ONUS","OnUsSal"
 "2","VIS","CASH","ONUS","OnUsAdv"
 "3","VIS","CASH_WITHDRAWAL","ONUS","OnUsATM"
@@ -917,4 +907,4 @@ Add a -x and you get the data :
 .
 
 .
-
+</PRE>
