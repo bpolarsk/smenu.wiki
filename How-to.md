@@ -698,9 +698,8 @@ tracefile:
 /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
 </PRE>
 
-
 On server  dvb0001db  we get :
-
+<PRE>
 [oracle@dvb0001db ~]$ cat /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
 Trace file /oraadm01/app/oracle/diag/rdbms/USERcat1da/USERCAT1DA1/trace/USERCAT1DA1_ora_2253437.trc
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
@@ -726,7 +725,7 @@ Unix process pid: 2253437, image: oracle@sqtps0001db.sys.meshcore.net (TNS V1-V3
 *** ACTION NAME:() 2022-08-26T11:25:12.432796+02:00
 *** CLIENT DRIVER:(SQL*PLUS) 2022-08-26T11:25:12.432802+02:00
  
-XCTEND rlbk=0, rd_only=1, tim=3184870956317    <-- this is a commit
+XCTEND rlbk=0, rd_only=1, tim=3184870956317    **<-- this is a commit**
 CLOSE #140660160008136:c=10,e=9,dep=0,type=0,tim=3184870956879
 CLOSE #140660159633168:c=6,e=6,dep=0,type=0,tim=3184870956907
 
