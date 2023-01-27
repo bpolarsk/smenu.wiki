@@ -22,12 +22,12 @@ Activate smenu, after Smenu installation or connection, you need to source the e
 ### Use Smenu
 Smenu is a collection of shortcuts. Each one target a specific domain and has its help page. For instance 'tbl' is the shortcut for everything related to Oracle tables.
 
-<table ><tr><td>
-<PRE style="color: red">tbl -h     Will display its help with all the possibilities. <br>
+<table cellspacing="0" ><tr><td>
+<PRE>tbl -h     Will display its help with all the possibilities.
 
-To see all shortcuts in Smenu, type 'sp': <br>
+To see all shortcuts in Smenu, type 'sp': 
 
-/home/oracle/smenu/data> sp <br>
+/home/oracle/smenu/data> sp
 
             |-------------------------------------------------------- | 
             |    SMENU SHORTCUTS SUMMARY (vsl <shct> for more info)   | 
