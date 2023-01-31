@@ -908,6 +908,9 @@ Add a -x and you get the data :
 </PRE>
 
 # list user and their attribute
+
+list all users in and their attributes. usefull to report who exists in the DB, locked or open, if locked, then when and why.
+<PRE>
 > usr -l
 MACHINE dvdb01. - ORACLE_SID : DBTEST01
 Date              -  Tuesday   31st January   2023  11:55:33
@@ -945,9 +948,12 @@ XDB                                66 LOCKED                  SYSAUX            
 
 
 34 rows selected.
-
+</PRE>
 # List profile in system
 
+prf will simply list the existing profile and their attribute.
+
+<PRE>
 > prf 
 
 MACHINE dvdb01. - ORACLE_SID : DBTEST01
@@ -999,9 +1005,12 @@ ORA_STIG_PROFILE               COMPOSITE_LIMIT           DEFAULT           KERNE
                                PASSWORD_ROLLOVER_TIME    DEFAULT           PASSWORD
                                PASSWORD_VERIFY_FUNCTION  ORA12C_STIG_VERIF PASSWORD
                                                          Y_FUNCTION
-
+</PRE>
 # View source code pgk,func,trig,views
 
+use src shortcut for all text of objects containing SQL text. If the object name is unique, the code is displayed otherwise you get a selection of the options
+
+<PRE>
 > src ORA12C_STIG_VERIFY_FUNCTION
 
 
@@ -1042,4 +1051,4 @@ begin
 end;
 
 32 rows selected.
-
+</PRE>
