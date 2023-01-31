@@ -906,3 +906,140 @@ Add a -x and you get the data :
 
 .
 </PRE>
+
+# list user and their attribute
+> usr -l
+MACHINE dvdb01. - ORACLE_SID : DBTEST01
+Date              -  Tuesday   31st January   2023  11:55:33
+Username          -  SYS            List user -ALL
+
+
+
+                                                              Default              Temp
+Username                         Id   Status                  Tablespace           Tablespace           Profile                    Lock date             Expired date
+------------------------------ ------ ----------------------- -------------------- -------------------- -------------------- ---------------------- ----------------------
+ANONYMOUS                          67 EXPIRED & LOCKED        SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:03    2022-08-28 09:27:03
+APPQOSSYS                          59 LOCKED                  SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:02
+AUDSYS                              8 LOCKED                  USERS                TEMP                 DEFAULT              2022-08-28 09:27:03
+BPA                                86 OPEN                    USERS                TEMP                 DEFAULT                                     2023-04-12 13:46:44
+BPA2                               87 OPEN                    USERS                TEMP                 DEFAULT                                     2023-04-15 09:17:35
+BPOLARSKI                          88 OPEN                    USERS                TEMP                 DEFAULT                                     2023-04-17 09:20:43
+DBSFWUSER                          36 LOCKED                  SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:02
+DBSNMP                             58 OPEN                    SYSAUX               TEMP                 DEFAULT                                     2023-02-24 09:44:31
+DEPLOY_WAAPOC_M                    92 OPEN                    USERS                TEMP                 DEFAULT                                     2023-07-17 19:55:47
+DIP                                24 LOCKED                  USERS                TEMP                 DEFAULT              2022-08-28 09:18:28
+GGSADM                             83 OPEN                    GGTBS                TEMP                 DEFAULT                                     2023-03-04 14:54:13
+GGSYS                              64 LOCKED                  SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:03
+GSMADMIN_INTERNAL                  22 LOCKED                  SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:03
+GSMCATUSER                         63 LOCKED                  USERS                TEMP                 DEFAULT              2022-08-28 09:27:02
+GSMUSER                            23 LOCKED                  USERS                TEMP                 DEFAULT              2022-08-28 09:27:03
+ORACLE_OCM                         40 LOCKED                  USERS                TEMP                 DEFAULT              2022-08-28 09:27:04
+OUTLN                              13 LOCKED                  SYSTEM               TEMP                 DEFAULT              2022-08-28 09:27:04
+REMOTE_SCHEDULER_AGENT             35 LOCKED                  USERS                TEMP                 DEFAULT              2022-08-28 09:27:02
+ROBU_TEST1                         85 OPEN                    USERS                TEMP                 DEFAULT                                     2023-03-26 15:20:24
+SYS                                 0 OPEN                    SYSTEM               TEMP                 DEFAULT                                     2023-02-24 09:17:27
+SYSTEM                              9 OPEN                    SYSTEM               TEMP                 DEFAULT                                     2023-02-24 09:17:27
+TEST                               89 OPEN                    USERS                TEMP                 DEFAULT                                     2023-05-03 19:44:03
+WMSYS                              76 LOCKED                  SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:04
+XDB                                66 LOCKED                  SYSAUX               TEMP                 DEFAULT              2022-08-28 09:27:04
+
+
+34 rows selected.
+
+# List profile in system
+
+> prf 
+
+MACHINE dvdb01. - ORACLE_SID : DBTEST01
+Date              -  Tuesday   31st January   2023  11:57:12
+Username          -  SYS  Display profiles attributes
+
+
+RESOURCE_LIMIT must be set on for many LIMIT attribute to be active:
+-------------------------------------------------------------------
+
+resource_limit   : TRUE
+
+
+
+PROFILE                        Attribute                 Value             RESOURCE
+------------------------------ ------------------------- ----------------- --------
+DEFAULT                        COMPOSITE_LIMIT           UNLIMITED         KERNEL
+                               CONNECT_TIME              UNLIMITED         KERNEL
+                               CPU_PER_CALL              UNLIMITED         KERNEL
+                               CPU_PER_SESSION           UNLIMITED         KERNEL
+                               FAILED_LOGIN_ATTEMPTS     10                PASSWORD
+                               IDLE_TIME                 UNLIMITED         KERNEL
+                               INACTIVE_ACCOUNT_TIME     UNLIMITED         PASSWORD
+                               LOGICAL_READS_PER_CALL    UNLIMITED         KERNEL
+                               LOGICAL_READS_PER_SESSION UNLIMITED         KERNEL
+                               PASSWORD_GRACE_TIME       7                 PASSWORD
+                               PASSWORD_LIFE_TIME        180               PASSWORD
+                               PASSWORD_LOCK_TIME        1                 PASSWORD
+                               PASSWORD_REUSE_MAX        UNLIMITED         PASSWORD
+                               PASSWORD_REUSE_TIME       UNLIMITED         PASSWORD
+                               PASSWORD_ROLLOVER_TIME    0                 PASSWORD
+                               PASSWORD_VERIFY_FUNCTION  NULL              PASSWORD
+                               PRIVATE_SGA               UNLIMITED         KERNEL
+                               SESSIONS_PER_USER         UNLIMITED         KERNEL
+ORA_STIG_PROFILE               COMPOSITE_LIMIT           DEFAULT           KERNEL
+                               CONNECT_TIME              DEFAULT           KERNEL
+                               CPU_PER_CALL              DEFAULT           KERNEL
+                               CPU_PER_SESSION           DEFAULT           KERNEL
+                               FAILED_LOGIN_ATTEMPTS     3                 PASSWORD
+                               IDLE_TIME                 15                KERNEL
+                               INACTIVE_ACCOUNT_TIME     35                PASSWORD
+                               LOGICAL_READS_PER_CALL    DEFAULT           KERNEL
+                               LOGICAL_READS_PER_SESSION DEFAULT           KERNEL
+                               PASSWORD_GRACE_TIME       5                 PASSWORD
+                               PASSWORD_LIFE_TIME        60                PASSWORD
+                               PASSWORD_LOCK_TIME        UNLIMITED         PASSWORD
+                               PASSWORD_REUSE_MAX        10                PASSWORD
+                               PASSWORD_REUSE_TIME       365               PASSWORD
+                               PASSWORD_ROLLOVER_TIME    DEFAULT           PASSWORD
+                               PASSWORD_VERIFY_FUNCTION  ORA12C_STIG_VERIF PASSWORD
+                                                         Y_FUNCTION
+
+# View source code pgk,func,trig,views
+
+> src ORA12C_STIG_VERIFY_FUNCTION
+
+
+       --> SYS.ORA12C_STIG_VERIFY_FUNCTION : FUNCTION
+
+
+CREATE OR REPLACE function ora12c_stig_verify_function
+ ( username     varchar2,
+   password     varchar2,
+   old_password varchar2)
+ return boolean IS
+   differ  integer;
+   lang    varchar2(512);
+   message varchar2(512);
+   ret     number;
+
+begin
+   -- Get the cur context lang and use utl_lms for messages- Bug 22730089
+   lang := sys_context('userenv','lang');
+   lang := substr(lang,1,instr(lang,'_')-1);
+
+   if not ora_complexity_check(password, chars => 15, uppercase => 1, lowercase => 1,
+                           digit => 1, special => 1) then
+      return(false);
+   end if;
+
+   -- Check if the password differs from the previous password by at least
+   -- 8 characters
+   if old_password is not null then
+      differ := ora_string_distance(old_password, password);
+      if differ < 8 then
+         ret := utl_lms.get_message(28211, 'RDBMS', 'ORA', lang, message);
+         raise_application_error(-20000, utl_lms.format_message(message, 'eight'));
+      end if;
+   end if;
+
+   return(true);
+end;
+
+32 rows selected.
+
