@@ -3,13 +3,13 @@ tbl is the shortcut for everything related to oracle table. It is useful for spa
 <PRE>
 > tbl -h
    tbl -u <owner>  [-ord <n>]
-   tbl -u <owner> -t <table_name> [-al]                     tbl -ext
-   tbl -u <owner> -t <table_name> -ldl                      tbl -u <owner> -ext <table_name> -drop
-   tbl -u <owner> -t <table_name>  -p  -d                   tbl -u <owner> -t <table_name> -ddl      # get the ddl
-   tbl -u <owner> -t <table_name>  -c  -d                   tbl -u <owner> -t <table_name>  -pred    # list table predicate usage
-   tbl -u <owner> -t <table_name>  -a  -d -i                tbl -u <owner> -cd <CONSTRAINT TYPE : ie 'P'> -x
-   tbl -u <owner> -t <table_name>  -s                       tbl -u <owner> -log|-logc | -logu
-   tbl -u <owner> -t <table_name>  -l                       tbl -t <table_name>  -lbs <lob column_name>
+   tbl -u <owner> -t \<table_name\> [-al]                     tbl -ext
+   tbl -u <owner> -t <table_name> -ldl                      tbl -u owner -ext <table_name> -drop
+   tbl -u <owner> -t <table_name>  -p  -d                   tbl -u owner -t <table_name> -ddl      # get the ddl
+   tbl -u <owner> -t <table_name>  -c  -d                   tbl -u owner -t <table_name>  -pred    # list table predicate usage
+   tbl -u <owner> -t <table_name>  -a  -d -i                tbl -u owner -cd "CONSTRAINT TYPE" : ie 'P' -x
+   tbl -u <owner> -t <table_name>  -s                       tbl -u owner -log|-logc | -logu
+   tbl -u <owner> -t <table_name>  -l                       tbl -t table_name  -lbs "lob column_name"
    tbl -u <owner> -cl <CONSTRAINT TYPE : ie 'P'>            tbl -u <owner> -t <table_name> -noidxfk
    tbl -u <owner> -ce <CONSTRAINT TYPE : ie 'P'> -x         tbl -like <table_name> (Add a % before, after or at both end) to the part name
    tbl -txn -t <table_name> -u < OWNER> [ -rn <nn> ]        tbl -t <table_name>  -spc|-uspc  -part <PARTITION_NAME>  [-u <OWNER>]
