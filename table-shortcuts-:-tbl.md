@@ -1,8 +1,8 @@
 # tbl  
 tbl is the shortcut for everything related to oracle table. It is useful for space management, but also for tuning, transformation, statistics. Here is the help
-
-[bpoem0021ap:BSBUAT1]> tbl -h
-`                        tbl -u <owner>  [-ord <n>]
+<PRE>
+> tbl -h
+                        tbl -u <owner>  [-ord <n>]
            tbl -u <owner> -t <table_name> [-al]                     tbl -ext
            tbl -u <owner> -t <table_name> -ldl                      tbl -u <owner> -ext <table_name> -drop
            tbl -u <owner> -t <table_name>  -p  -d                   tbl -u <owner> -t <table_name> -ddl      # get the ddl
@@ -66,3 +66,4 @@ tbl is the shortcut for everything related to oracle table. It is useful for spa
               -tis   Show data for table, index, columns. this is the combination of tbl -t, idx -t, tbl -s
 
                -log  Supplemental log groups    -logc  supplemental column       -logu  supplemental column in table that without FK, PK or BITMAP`
+</PRE>
