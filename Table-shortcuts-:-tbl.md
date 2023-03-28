@@ -111,3 +111,145 @@ DICTIONARY                       CUSTOMER01_MREF       33586        318        2
                                                                         --------
 sum                                                                            2
 </PRE>
+
+<PRE>
+
+
+
+List table partitions
+
+[bpoem0021ap:WPBCAT1]> tbl -u WPBCAT_M -t txn -p
+
+MACHINE bpoem0021ap     - ORACLE_SID : WPBCAT1
+Date              -  Friday    15th July      2022  16:52:41
+Username          -  EUS_USER_MAIN  Show partitions for table: TXN
+
+Part col -->  END_TIME  ( '+' signal aggregate stats - stats derived from others stats)
+
+ Part                                Partition                                                                         Partition
+  Pos Partition name                 Num rows          Tablespace name      Last Analyzed     AVG_ROW_LEN  AVG_SPACE lob size(m)
+----- ------------------------------ ------------ ------------------------- ----------------- ----------- ---------- -----------
+    1 TXN20220705_00                 297          TXNLOG01                  06-07-22 00:15:36        2707          0
+    2 TXN20220706_00                 8            TXNLOG01                  07-07-22 00:15:41        1616          0
+    3 TXN20220707_00                 8            TXNLOG01                  08-07-22 00:16:03        1619          0
+    4 TXN20220708_00                 15316        TXNLOG01                  10-07-22 00:15:37        1830          0
+    5 TXN20220709_00                 35916        TXNLOG01                  11-07-22 00:15:35        1767          0
+    6 TXN20220710_00                 1175         TXNLOG01                  12-07-22 00:16:57        2667          0
+    7 TXN20220711_00                 1175         TXNLOG01                  13-07-22 00:15:53        2667          0
+    8 TXN20220712_00                 40436        TXNLOG01                  14-07-22 00:15:54        1855          0
+    9 TXN20220713_00                 1618         TXNLOG01                  15-07-22 00:17:00        2785          0
+   10 TXN20220714_00                 50000        TXNLOG01                  14-07-22 00:15:59        1855          0
+   11 TXN20220715_00                 50000        TXNLOG01                  15-07-22 00:17:02        1855          0
+   12 TXN20220716_00                 20000        TXNLOG01                  10-07-22 21:30:07        1830          0
+   13 TXN20220717_00                 40000        TXNLOG01                  11-07-22 21:30:11        1767          0
+   14 TXN20220718_00                 40000        TXNLOG01                  12-07-22 21:30:07        1767          0
+   15 TXN20220719_00                 40000        TXNLOG01                  13-07-22 21:30:10        1767          0
+   16 TXN20220720_00                 50000        TXNLOG01                  14-07-22 21:30:08        1855          0
+   17 TXN20220721_00                 50000        TXNLOG01                  15-07-22 15:40:07        1855          0
+***** ****************************** ************                                                                    -----------
+ 
+
+List partition boundaries:
+
+
+
+
+
+## tbl -u WPBCAT_M -t txn -ph
+
+<pre>
+
+MACHINE linuxtest- ORACLE_SID : DBCUST                          Page:   1
+
+Date              -  Friday    15th July      2022  16:53:14
+Username          -  SYSTEM Show partitions high values for table: TXN
+
+Part col -->  END_TIME
+
+Partion_name                  High_value
+----------------------------- ---------------------------------------------
+TXN20220705_00                TIMESTAMP' 2022-07-05 00:00:00'
+TXN20220706_00                TIMESTAMP' 2022-07-06 00:00:00'
+TXN20220707_00                TIMESTAMP' 2022-07-07 00:00:00'
+TXN20220708_00                TIMESTAMP' 2022-07-08 00:00:00'
+TXN20220709_00                TIMESTAMP' 2022-07-09 00:00:00'
+TXN20220710_00                TIMESTAMP' 2022-07-10 00:00:00'
+TXN20220711_00                TIMESTAMP' 2022-07-11 00:00:00'
+TXN20220712_00                TIMESTAMP' 2022-07-12 00:00:00'
+TXN20220713_00                TIMESTAMP' 2022-07-13 00:00:00'
+TXN20220714_00                TIMESTAMP' 2022-07-14 00:00:00'
+TXN20220715_00                TIMESTAMP' 2022-07-15 00:00:00'
+TXN20220716_00                TIMESTAMP' 2022-07-16 00:00:00'
+TXN20220717_00                TIMESTAMP' 2022-07-17 00:00:00'
+TXN20220718_00                TIMESTAMP' 2022-07-18 00:00:00'
+TXN20220719_00                TIMESTAMP' 2022-07-19 00:00:00'
+TXN20220720_00                TIMESTAMP' 2022-07-20 00:00:00'
+TXN20220721_00                TIMESTAMP' 2022-07-21 00:00:00'
+
+</pre>
+
+## List table partitions
+
+<pre>
+
+[testlinux01:DBCUST1]> tbl -u WPBCAT_M -t txn -p
+
+MACHINE testlinux01     - ORACLE_SID : DBCUST1
+Date              -  Friday    15th July      2022  16:52:41
+Username          -  SYSTEM  Show partitions for table: TXN
+
+Part col -->  END_TIME  ( '+' signal aggregate stats - stats derived from others stats)
+
+ Part                                Partition                                                                         Partition
+  Pos Partition name                 Num rows          Tablespace name      Last Analyzed     AVG_ROW_LEN  AVG_SPACE lob size(m)
+----- ------------------------------ ------------ ------------------------- ----------------- ----------- ---------- -----------
+    1 TXN20220705_00                 297          TXNLOG01                  06-07-22 00:15:36        2707          0
+    2 TXN20220706_00                 8            TXNLOG01                  07-07-22 00:15:41        1616          0
+    3 TXN20220707_00                 8            TXNLOG01                  08-07-22 00:16:03        1619          0
+    4 TXN20220708_00                 15316        TXNLOG01                  10-07-22 00:15:37        1830          0
+    5 TXN20220709_00                 35916        TXNLOG01                  11-07-22 00:15:35        1767          0
+    6 TXN20220710_00                 1175         TXNLOG01                  12-07-22 00:16:57        2667          0
+    7 TXN20220711_00                 1175         TXNLOG01                  13-07-22 00:15:53        2667          0
+    8 TXN20220712_00                 40436        TXNLOG01                  14-07-22 00:15:54        1855          0
+    9 TXN20220713_00                 1618         TXNLOG01                  15-07-22 00:17:00        2785          0
+   10 TXN20220714_00                 50000        TXNLOG01                  14-07-22 00:15:59        1855          0
+   11 TXN20220715_00                 50000        TXNLOG01                  15-07-22 00:17:02        1855          0
+   12 TXN20220716_00                 20000        TXNLOG01                  10-07-22 21:30:07        1830          0
+   13 TXN20220717_00                 40000        TXNLOG01                  11-07-22 21:30:11        1767          0
+   14 TXN20220718_00                 40000        TXNLOG01                  12-07-22 21:30:07        1767          0
+   15 TXN20220719_00                 40000        TXNLOG01                  13-07-22 21:30:10        1767          0
+   16 TXN20220720_00                 50000        TXNLOG01                  14-07-22 21:30:08        1855          0
+   17 TXN20220721_00                 50000        TXNLOG01                  15-07-22 15:40:07        1855          0
+***** ****************************** ************                                                                    -----------
+ 
+
+List partition boundaries:
+
+[testlinux01:DBCUST1]> tbl -u WPBCAT_M -t txn -ph
+
+MACHINE testlinux01     - ORACLE_SID : DBCUST1                          Page:   1
+Date              -  Friday    15th July      2022  16:53:14
+Username          -  SYSTEM  Show partitions high values for table: TXN
+
+Part col -->  END_TIME
+
+Partion_name                  High_value
+----------------------------- ---------------------------------------------
+TXN20220705_00                TIMESTAMP' 2022-07-05 00:00:00'
+TXN20220706_00                TIMESTAMP' 2022-07-06 00:00:00'
+TXN20220707_00                TIMESTAMP' 2022-07-07 00:00:00'
+TXN20220708_00                TIMESTAMP' 2022-07-08 00:00:00'
+TXN20220709_00                TIMESTAMP' 2022-07-09 00:00:00'
+TXN20220710_00                TIMESTAMP' 2022-07-10 00:00:00'
+TXN20220711_00                TIMESTAMP' 2022-07-11 00:00:00'
+TXN20220712_00                TIMESTAMP' 2022-07-12 00:00:00'
+TXN20220713_00                TIMESTAMP' 2022-07-13 00:00:00'
+TXN20220714_00                TIMESTAMP' 2022-07-14 00:00:00'
+TXN20220715_00                TIMESTAMP' 2022-07-15 00:00:00'
+TXN20220716_00                TIMESTAMP' 2022-07-16 00:00:00'
+TXN20220717_00                TIMESTAMP' 2022-07-17 00:00:00'
+TXN20220718_00                TIMESTAMP' 2022-07-18 00:00:00'
+TXN20220719_00                TIMESTAMP' 2022-07-19 00:00:00'
+TXN20220720_00                TIMESTAMP' 2022-07-20 00:00:00'
+TXN20220721_00                TIMESTAMP' 2022-07-21 00:00:00'
+</PRE>
