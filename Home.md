@@ -5,7 +5,7 @@ Smenu is just another way to access to Oracle data dictionary.
 ## Install Smenu:
 Smenu can be install using :
 
-=git clone  https://github.com/bpolarsk/smenu.git=
+git clone  https://github.com/bpolarsk/smenu.git
 
 This will create a directory smenu
 
