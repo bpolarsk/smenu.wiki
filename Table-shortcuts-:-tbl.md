@@ -15,7 +15,7 @@ tbl is the shortcut for everything related to oracle table. It is useful for spa
    tbl -txn -t <table_name> -u < OWNER> [ -rn <nn> ]        tbl -t <table_name>  -spc|-uspc  -part <PARTITION_NAME>  [-u <OWNER>]
    tbl -g -u <OWNER> -t <table_name>                        tbl [-u <owner>] -t <table_name> -col <COLUMN_NAME>
    tbl -dep -t <table_name> -u < OWNER>                     tbl -ntbs <tbs> -t <table> -u <owner> [-nitbs <tbs>]
-   tbl -fk_tree -u <OWNER> -t <table_name>  -depth <n>      tbl -mkctl -t <table> -u <OWNER>
+   tbl -fk_tree -u <OWNER> -t <table_name>  -depth n      tbl -mkctl -t <table> -u <OWNER>
    tbl -luse -u <owner>    
    tbl -rdef -u <OWNER> -t <table_name> -t2  <table_name>   -pm <nbr_par> -col <COL_NAME> -seg <n> -rowid
    tbl -wst -u <OWNER> [-t <table>  [-part <partname>] -lp ]
