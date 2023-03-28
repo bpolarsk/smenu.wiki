@@ -2,42 +2,42 @@
 tbl is the shortcut for everything related to oracle table. It is useful for space management, but also for tuning, transformation, statistics. Here is the help
 <PRE>
 > tbl -h
-   tbl -u <owner>  [-ord <n>]
-   tbl -u <owner> -t \<table_name\> [-al]                     tbl -ext
-   tbl -u <owner> -t <table_name> -ldl                      tbl -u owner -ext <table_name> -drop
-   tbl -u <owner> -t <table_name>  -p  -d                   tbl -u owner -t <table_name> -ddl      # get the ddl
-   tbl -u <owner> -t <table_name>  -c  -d                   tbl -u owner -t <table_name>  -pred    # list table predicate usage
-   tbl -u <owner> -t <table_name>  -a  -d -i                tbl -u owner -cd "CONSTRAINT TYPE" : ie 'P' -x
-   tbl -u <owner> -t <table_name>  -s                       tbl -u owner -log|-logc | -logu
-   tbl -u <owner> -t <table_name>  -l                       tbl -t table_name  -lbs "lob column_name"
-   tbl -u <owner> -cl <CONSTRAINT TYPE : ie 'P'>            tbl -u <owner> -t <table_name> -noidxfk
-   tbl -u <owner> -ce <CONSTRAINT TYPE : ie 'P'> -x         tbl -like <table_name> (Add a % before, after or at both end) to the part name
-   tbl -txn -t <table_name> -u < OWNER> [ -rn <nn> ]        tbl -t <table_name>  -spc|-uspc  -part <PARTITION_NAME>  [-u <OWNER>]
-   tbl -g -u <OWNER> -t <table_name>                        tbl [-u <owner>] -t <table_name> -col <COLUMN_NAME>
-   tbl -dep -t <table_name> -u < OWNER>                     tbl -ntbs <tbs> -t <table> -u <owner> [-nitbs <tbs>]
-   tbl -fk_tree -u <OWNER> -t <table_name>  -depth n      tbl -mkctl -t <table> -u <OWNER>
-   tbl -luse -u <owner>    
-   tbl -rdef -u <OWNER> -t <table_name> -t2  <table_name>   -pm <nbr_par> -col <COL_NAME> -seg <n> -rowid
-   tbl -wst -u <OWNER> [-t <table>  [-part <partname>] -lp ]
-   tbl -swst -u <OWNER> [-t<table>] [-cascade]
-   tbl -tsiz -u <OWNER> [-t<table>]  -pct <n> [-tl <TBL TBL TBL ...>]
-   tbl -hist [<nn>] [-u <owner>] -t <table_name> [-rn <nn>]
-   tbl -tis  -u <OWNER> -t<table>
+   tbl -u owner  [-ord n]
+   tbl -u owner -t table_name [-al]                     tbl -ext
+   tbl -u owner -t table_name -ldl                      tbl -u owner -ext table_name -drop
+   tbl -u owner -t table_name  -p  -d                   tbl -u owner -t table_name -ddl      # get the ddl
+   tbl -u owner -t table_name  -c  -d                   tbl -u owner -t table_name  -pred    # list table predicate usage
+   tbl -u owner -t table_name  -a  -d -i                tbl -u owner -cd CONSTRAINT TYPE : ie 'P' -x
+   tbl -u owner -t table_name  -s                       tbl -u owner -log|-logc | -logu
+   tbl -u owner -t table_name  -l                       tbl -t table_name  -lbs lob column_name
+   tbl -u owner -cl CONSTRAINT TYPE : ie 'P'            tbl -u owner -t table_name -noidxfk
+   tbl -u owner -ce CONSTRAINT TYPE : ie 'P' -x         tbl -like table_name (Add a % before, after or at both end) to the part name
+   tbl -txn -t table_name -u  OWNER [ -rn nn ]          tbl -t table_name  -spc|-uspc  -part PARTITION_NAME  [-u OWNER]
+   tbl -g -u OWNER -t table_name                        tbl [-u owner] -t table_name -col COLUMN_NAME
+   tbl -dep -t table_name -u  OWNER                     tbl -ntbs tbs -t table -u owner [-nitbs tbs]
+   tbl -fk_tree  -u OWNER -t table_name  -depth n       tbl -mkctl -t table [-u OWNER]
+   tbl -luse -u owner    
+   tbl -rdef -u OWNER -t table_name -t2  table_name   -pm nbr_par -col COL_NAME -seg n -rowid
+   tbl -wst -u OWNER [-t table  [-part partname] -lp ]
+   tbl -swst -u OWNER [-ttable] [-cascade]
+   tbl -tsiz -u OWNER [-ttable]  -pct n [-tl TBL TBL TBL ...]
+   tbl -hist [nn] [-u owner] -t table_name [-rn nn]
+   tbl -tis  -u OWNER -ttable
    
 
 add to -t :
 ==============
 
- -u  limit to owner                                -a  Chained rows                -d  Table description
- -c  Constraints                               -fk_tree  List cascading FK on <table> with <table> as root [with <n> depth recursive]
+ -u  limit to owner                              -a  Chained rows                -d  Table description
+ -c  Constraints                                 -fk_tree  List cascading FK on table with table as root [with n depth recursive]
  -i  additional info on  table                   -lob  show lobs info              -slob generate statement to shrink lob
- -p  (sub)partitions                               -s  List stats info gathered on columns
+ -p  (sub)partitions                             -s  List stats info gathered on columns
        -ldl  display last ddl applied on the table       -ddl  extract ddl of table
       -drop  drop external table                         -lbs  List lob size distrubtion
        -spc  List space map using dbms_space.space_usage -uspc List unused space using dbms_space.unused_space
        -dep  List all dependent segments                 -txn  List transaction available in flash.
-      -pred  show predicate usage;                       -ord <n> # values are 1 to 7 and represent columns
--g   List table columns with histogram on them   -col <COLUMN_NAME> List histograms on COLUMN_NAME
+      -pred  show predicate usage;                       -ord n # values are 1 to 7 and represent columns
+-g   List table columns with histogram on them   -col COLUMN_NAME List histograms on COLUMN_NAME
 -cl  List schema Constraints. Constraint type is the letter representing the type of the constraint.  type 'ALL' to see all constraintstype
 -cd  Generate script to Disable schema|table Constraints. Constraint type is the letter representing the type of the constraint.
      type 'ALL' affect all constraintstype. If you omit table and leave only schema, then all constraints are taken in account
@@ -45,9 +45,9 @@ add to -t :
      the type of the constraint.  type 'ALL' affect all constraintstype. If you omit table and leave
      only schema, then all constraint are taken in account
   -truncate  Generate script to truncate all tables in a given schema. '-x' option will not execute this.
-       -ext  List all  externamal tables; drop it if -t <table> -drop is added
+       -ext  List all  externamal tables; drop it if -t table -drop is added
    -noidxfk  List Foreign key without index and the Parent table name and columns
-      -ntbs  Move table to new tbs <tablespace_name>. with -mi move also the indexes
+      -ntbs  Move table to new tbs tablespace_name. with -mi move also the indexes
      -nitbs  In conjunction with '-ntbs', move also the indexes to new tablespace
       -like  List all tables whose name is like %xxx%. You need to provide the % yourself : ie: tlb -u soe -like MV_%
 -ph  List all partitions keys
@@ -61,13 +61,12 @@ add to -t :
       -swst  Generate script to shrink table. Add '-cascade to shrink cascade'
       -tsiz  List all object size related to the table : table segment, index, lob
       -al    List allocated extents
-      -pct   List only tables whose % is over <pct>
+      -pct   List only tables whose % is over pct
       -hist  List tables grow history sort by day, using dbms_space.object_growth_trend. Add '-hh' sort by hour, add '-mm' sort by 15 minutes.
       -tsiz -tl TBL01 TBL02 ...   :  All words after -tl must be table name. 
       -tis   Show data for table, index, columns. this is the combination of tbl -t, idx -t, tbl -s
 
-       -log  Supplemental log groups    -logc  supplemental column       -logu  supplemental column in table that without FK, PK or BITMAP`
-
+      -log  Supplemental log groups    -logc  spplemental column       -logu  supplemental column in table that without FK, PK or BITMAP`
 </PRE>
 
 # Basic table info 
