@@ -2,7 +2,7 @@
 tbl is the shortcut for everything related to oracle table. It is useful for space management, but also for tuning, transformation, statistics. Here is the help
 <PRE>
 > tbl -h
-                        tbl -u <owner>  [-ord <n>]
+           tbl -u <owner>  [-ord <n>]
            tbl -u <owner> -t <table_name> [-al]                     tbl -ext
            tbl -u <owner> -t <table_name> -ldl                      tbl -u <owner> -ext <table_name> -drop
            tbl -u <owner> -t <table_name>  -p  -d                   tbl -u <owner> -t <table_name> -ddl      # get the ddl
@@ -67,3 +67,22 @@ tbl is the shortcut for everything related to oracle table. It is useful for spa
 
                -log  Supplemental log groups    -logc  supplemental column       -logu  supplemental column in table that without FK, PK or BITMAP`
 </PRE>
+
+# Basic table info 
+Just add -t <table_name>
+<pre>
+tbl -t MDS_ATTRIBUTES
+
+MACHINE bpoem0021ap     - ORACLE_SID : OEMPRD1                                                                             Page:   1
+Date              -  Wednesday 13th July      2022  10:21:12
+Username          -  EUS_USER_MAIN  Show partition table
+
+.          tbl -h for extended help
+.          use : idx -t <table_name> to list associated indexes of this table
+                                                                                                                               Chain  Avg row Glob Row Deg
+Table name                            Owner         NUM_ROWS     BLOCKS Size (m)        Tablespace        LAST_ANALYSED          Cnt      Len stat Mov ree
+-------------------------------- ---------------- ---------- ---------- -------- ------------------------ ------------------- ------ -------- ---- --- --
+MDS_ATTRIBUTES                   SYSMAN_MDS          2661804      20549      161 MGMT_TABLESPACE          2022-01-20 22:07:45      0       50 YES  DIS 1
+                                                                        --------
+sum                                                                          161
+</pre>
