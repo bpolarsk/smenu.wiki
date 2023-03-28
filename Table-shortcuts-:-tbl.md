@@ -86,3 +86,28 @@ MDS_ATTRIBUTES                   SYSMAN_MDS          2661804      20549      161
                                                                         --------
 sum                                                                          161
 </pre>
+
+# > tbl -t DICTIONARY
+ If there are many tables for DICTIONARY, instead of the table info, you get this list:
+
+
+OWNER                          TABLE_NAME                     'TABL
+------------------------------ ------------------------------ -----
+CUSTOMER01_MREF                DICTIONARY                     table
+CUSTOMER01_M                   DICTIONARY                     table
+</PRE>
+then Use :   tbl -t DICTIONARY -u <user> 
+<PRE>
+> tbl -t DICTIONARY -u CUSTOMER01_MREF
+
+MACHINE bpap     - ORACLE_SID :  DBTEST                                                                             Page:   1
+Date              -  Wednesday 13th July      2022  10:18:20
+Username          -  SYSTEM  Show partition table
+
+                                                                                                                               Chain  Avg row Glob Row Deg
+Table name                            Owner         NUM_ROWS     BLOCKS Size (m)        Tablespace        LAST_ANALYSED          Cnt      Len stat Mov ree
+-------------------------------- ---------------- ---------- ---------- -------- ------------------------ ------------------- ------ -------- ---- --- ---
+DICTIONARY                       CUSTOMER01_MREF       33586        318        2 CONFIG_TAC               2013-07-04 22:02:48      0       59 YES  DIS 1
+                                                                        --------
+sum                                                                            2
+</PRE>
